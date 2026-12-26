@@ -4,9 +4,6 @@ VeriHawk is a Vim plugin that turns Verilog and SystemVerilog into an interactiv
 
 Open a file or highlight part of it, run one command, and a diagram opens in your browser. Submodules appear as blocks with labeled pins, wires show how they connect, and logic written directly in the module appears as recognizable structures such as registers, adders, multipliers, MACs and shift registers. A small language model running on your own machine names and explains what it sees, and every inferred label shows how certain it is.
 
-> [!IMPORTANT]
-> **VeriHawk is in early development and can't be used yet.** This README describes the intended design. See the [roadmap](#roadmap) for what is done.
-
 ## Contents
 
 - [Example](#example)
@@ -18,73 +15,11 @@ Open a file or highlight part of it, run one command, and a diagram opens in you
 - [Planned usage](#planned-usage)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
+- [Contributing](#contributing)
 - [Related projects](#related-projects)
 - [License](#license)
 
 ## Example
-
-Given this module, where the source for `mystery_ip` isn't available:
-
-```systemverilog
-module mac_top (
-  input  logic               clk, rst_n, en,
-  input  logic signed [15:0] a, b,
-  output logic signed [31:0] y,
-  output logic               irq
-);
-  logic signed [31:0] acc;
-  logic        [7:0]  en_hist;
-  logic               vld;
-
-  ctrl       u_ctrl (.clk(clk), .rst_n(rst_n), .en(en), .vld(vld));
-  mystery_ip u_ip   (.clk(clk), .start(en_hist[7]), .din(acc), .irq(irq));
-
-  always_ff @(posedge clk or negedge rst_n)
-    if (!rst_n)   acc <= '0;
-    else if (vld) acc <= acc + a * b;
-
-  always_ff @(posedge clk)
-    en_hist <= {en_hist[6:0], en};
-
-  assign y = acc;
-endmodule
-
-module ctrl (input logic clk, rst_n, en, output logic vld);
-  always_ff @(posedge clk or negedge rst_n)
-    if (!rst_n) vld <= 1'b0;
-    else        vld <= en;
-endmodule
-```
-
-VeriHawk should draw something like this:
-
-```mermaid
-flowchart LR
-  en([en])
-  a([a])
-  b([b])
-  y([y])
-  irq([irq])
-
-  ctrl["<b>u_ctrl</b><br/>ctrl"]
-  mac["<b>acc</b><br/>MAC: 16×16 multiply,<br/>32-bit accumulator"]
-  sr["<b>en_hist</b><br/>8-bit shift register"]
-  ip["<b>u_ip</b><br/>mystery_ip<br/>(source not found)"]
-
-  en -->|en| ctrl
-  en --> sr
-  ctrl -->|vld| mac
-  a -->|16| mac
-  b -->|16| mac
-  mac -->|32| y
-  mac -->|din, 32| ip
-  sr -->|start| ip
-  ip -->|irq| irq
-
-  style ip stroke-dasharray: 5 5
-```
-
-Clock and reset are shown as labels on each block instead of wires, which keeps larger diagrams readable.
 
 ## Features
 
@@ -187,11 +122,14 @@ Expected requirements:
 - [ ] **3. Local model.** Labels, grouping, explanations and certainty, tested on hand-labeled designs
 - [ ] **4. Extensions.** A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server so that AI coding tools can query the block graph, and fine-tuning if testing shows it is needed
 
-## Related projects
+## Contributing
 
-- [netlistsvg](https://github.com/nturley/netlistsvg) draws schematics from Yosys netlists.
-- [d3-hwschematic](https://github.com/Nic30/d3-hwschematic) is a browser-based hardware schematic viewer that also uses ELK for layout.
-- [MasterRTL](https://github.com/hkust-zhiyao/MasterRTL) is a research project that estimates power, performance and area before synthesis.
+Every push must add an entry to [LOG.md](LOG.md), and all source files must compile. A GitHub Action checks both. To run the same checks before pushing to `main`, commit your work and run:
+
+```sh
+.github/scripts/check-log.sh origin/main HEAD main
+.github/scripts/check-compile.sh
+```
 
 ## License
 
