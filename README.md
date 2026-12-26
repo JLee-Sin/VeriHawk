@@ -16,7 +16,6 @@ Open a file or highlight part of it, run one command, and a diagram opens in you
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
-- [Related projects](#related-projects)
 - [License](#license)
 
 ## Example
