@@ -4,12 +4,6 @@ Significant additions and changes to VeriHawk, newest first.
 
 Every push must add an entry here. A GitHub Action checks this, using `.github/workflows/push-checks.yml`. Copy the format of the entries below: a date and title, then the author, the changes and the files.
 
-## 2026-12-26: Claude Code agents
-
-- **Author:** Jayden Lee-Sin, with Claude Code
-- **Added:** Six Claude Code subagents, one for each part of the project: parsing, the diagram, the editor plugin, structure rules and estimates, the local model, and independent verification.
-- **Files:** `.claude/agents/rtl-parser.md`, `.claude/agents/diagram-gui.md`, `.claude/agents/vim-plugin.md`, `.claude/agents/structures-estimates.md`, `.claude/agents/local-model.md`, `.claude/agents/rtl-verifier.md`
-
 ## 2026-12-26: Shorter README
 
 - **Author:** Jayden Lee-Sin
