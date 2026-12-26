@@ -4,6 +4,12 @@ Significant additions and changes to VeriHawk, newest first.
 
 Every push must add an entry here. A GitHub Action checks this, using `.github/workflows/push-checks.yml`. Copy the format of the entries below: a date and title, then the author, the changes and the files.
 
+## 2026-12-26: Ignore Claude Code files
+
+- **Author:** Jayden Lee-Sin, with Claude Code
+- **Changed:** `.gitignore` now also excludes `.claude/`.
+- **Files:** `.gitignore`, `LOG.md`
+
 ## 2026-12-26: Shorter README
 
 - **Author:** Jayden Lee-Sin
